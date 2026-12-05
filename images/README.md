@@ -19,4 +19,4 @@ Preparation: all images are downscaled to ~810 px long side; PNG for RAW-derived
 | `dim_light/backlit_red.jpg` | Backlit silhouette in red light, red-dominant (Fig. 4) | Pexels, user karikittlaus, https://www.pexels.com/photo/18441518/ | Pexels licence (free to use; credit given voluntarily) |
 | `dim_light/fairy_lights.jpg` | Coloured fairy lights, mostly dark (mixed light) | Pexels, user sejio402, https://www.pexels.com/photo/6381046/ | Pexels licence (free to use; credit given voluntarily) |
 | `paper_like/sun_shadow_alps.png` | Alps, strong sun/shadow (Fig. 2) | Photo: İbrahim Kaan Yurtseven | Used with permission |
-| `paper_like/daylight_genoa.png` | Genoa in daylight; well-exposed reference, to be synthetically darkened later | Photo: İbrahim Kaan Yurtseven | Used with permission |
+| `paper_like/daylight_genoa.png` | Genoa in daylight; well-exposed scene, checks that MSRCR keeps tone and colour on a normal image | Photo: İbrahim Kaan Yurtseven | Used with permission |
