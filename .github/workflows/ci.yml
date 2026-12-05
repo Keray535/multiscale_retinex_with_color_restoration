@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Cancel the previous run of the same branch/PR when a new commit arrives.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      # CI has no display libraries (libGL), so use the headless OpenCV build.
+      # Same cv2 API; requirements.txt stays unchanged for local use.
+      - name: Install dependencies
+        run: |
+          sed 's/^opencv-python$/opencv-python-headless/' requirements.txt > "$RUNNER_TEMP/requirements-ci.txt"
+          python -m pip install --upgrade pip
+          python -m pip install -r "$RUNNER_TEMP/requirements-ci.txt" pytest
+
+      - name: Syntax check
+        run: python -m compileall -q msrcr
+
+      - name: Notebook hygiene (no outputs, valid format)
+        run: python scripts/check_notebooks.py
+
+      - name: Tests
+        run: python -m pytest -q tests/
