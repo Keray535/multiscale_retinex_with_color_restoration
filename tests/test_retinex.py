@@ -1,16 +1,22 @@
-"""Tests for msrcr/retinex.py.
+"""Tests for msrcr/retinex.py (SSR, Eq. 1, and MSR, Eq. 2).
 
 The real Gaussian surround comes with #47. Until then these tests replace
 `convolve_surround` with a stand-in, a box blur (plain local average) of width c, so that
-they check our part only: the logs, eps and per-channel handling. The properties tested
-hold for any normalized local average, the Gaussian included.
+they check our part only: the logs, eps, per-channel handling and the weights. The
+properties tested hold for any normalized local average, the Gaussian included.
 """
+from pathlib import Path
+
 import numpy as np
 import pytest
 from scipy.ndimage import uniform_filter
 
 import msrcr.retinex
-from msrcr.retinex import ssr
+from msrcr.retinex import PAPER_SCALES, msr, ssr
+from msrcr.utils import load_image
+
+IMAGES_DIR = Path(__file__).resolve().parent.parent / "images"
+IMAGE_PATHS = sorted(p for p in IMAGES_DIR.rglob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg"})
 
 
 @pytest.fixture(autouse=True)
@@ -102,3 +108,47 @@ def test_ssr_rejects_bad_images(bad):
 def test_ssr_rejects_non_positive_eps():
     with pytest.raises(ValueError):
         ssr(patterned_image(), 15, eps=0)
+
+
+# --- MSR, Eq. (2)
+
+def test_msr_uniform_image_gives_zero():
+    flat = np.full((30, 40, 3), 90.0)
+    np.testing.assert_allclose(msr(flat), 0.0, atol=1e-12)
+
+
+def test_msr_black_pixels_stay_finite():
+    image = patterned_image()
+    image[:10] = 0.0
+    assert np.isfinite(msr(image)).all()
+
+
+def test_msr_default_is_equal_weights_of_paper_scales():
+    image = patterned_image()
+    expected = sum(ssr(image, c) for c in PAPER_SCALES) / 3
+    np.testing.assert_allclose(msr(image), expected, atol=1e-12)
+
+
+def test_msr_custom_weights():
+    image = patterned_image()
+    expected = 0.25 * ssr(image, 15) + 0.75 * ssr(image, 80)
+    np.testing.assert_allclose(msr(image, scales=(15, 80), weights=(0.25, 0.75)), expected, atol=1e-12)
+
+
+@pytest.mark.parametrize("weights", [(0.5, 0.5, 0.5), (1.0, 0.0)], ids=["sum_not_1", "wrong_length"])
+def test_msr_rejects_bad_weights(weights):
+    with pytest.raises(ValueError):
+        msr(patterned_image(), weights=weights)
+
+
+def test_msr_rejects_empty_scales():
+    with pytest.raises(ValueError):
+        msr(patterned_image(), scales=())
+
+
+@pytest.mark.parametrize("path", IMAGE_PATHS, ids=lambda p: p.name)
+def test_msr_on_test_images_is_finite(path):
+    image = load_image(path)
+    out = msr(image)
+    assert out.shape == image.shape
+    assert np.isfinite(out).all()
