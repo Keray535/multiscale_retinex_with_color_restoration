@@ -58,8 +58,23 @@ def ssr(image, c, eps=1.0):
 
 
 def msr(image, scales=PAPER_SCALES, weights=None, eps=1.0):
-    """Multiscale Retinex: weighted sum of SSR outputs.
+    """Multiscale Retinex, Eq. (2): weighted sum of SSR outputs at several scales.
 
-    `weights` defaults to equal weights 1/N. Returns a float array (log domain).
+    scales:  surround scales in pixels (paper: 15, 80, 250).
+    weights: one weight per scale, summing to 1. None means equal weights 1/N
+             (paper: 1/3 each). Weights that do not sum to 1 would make the whole output
+             larger or smaller, and a uniform area would no longer map to 0.
+
+    Returns a float64 array of the same shape as `image`, in the log domain.
     """
-    raise NotImplementedError
+    scales = tuple(scales)
+    if not scales:
+        raise ValueError("scales must not be empty")
+    if weights is None:
+        weights = np.full(len(scales), 1.0 / len(scales))
+    weights = np.asarray(weights, dtype=np.float64)
+    if weights.shape != (len(scales),):
+        raise ValueError(f"Expected {len(scales)} weights, one per scale, got shape {weights.shape}")
+    if not np.isclose(weights.sum(), 1.0):
+        raise ValueError(f"weights must sum to 1, got {weights.sum()}")
+    return sum(w * ssr(image, c, eps) for w, c in zip(weights, scales))
