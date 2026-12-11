@@ -1,9 +1,9 @@
 """Tests for msrcr/retinex.py (SSR, Eq. 1, and MSR, Eq. 2).
 
-The real Gaussian surround comes with #47. Until then these tests replace
-`convolve_surround` with a stand-in, a box blur (plain local average) of width c, so that
-they check our part only: the logs, eps, per-channel handling and the weights. The
-properties tested hold for any normalized local average, the Gaussian included.
+The surround has its own tests (test_surround.py). Here `convolve_surround` is replaced with
+a stand-in, a box blur (plain local average) of width c, so that these tests check our part
+only: the logs, eps, per-channel handling and the weights. The properties tested hold for
+any normalized local average, the Gaussian included. The last test uses the real surround.
 """
 from pathlib import Path
 
@@ -13,6 +13,7 @@ from scipy.ndimage import uniform_filter
 
 import msrcr.retinex
 from msrcr.retinex import PAPER_SCALES, msr, ssr
+from msrcr.surround import convolve_surround
 from msrcr.utils import load_image
 
 IMAGES_DIR = Path(__file__).resolve().parent.parent / "images"
@@ -21,7 +22,7 @@ IMAGE_PATHS = sorted(p for p in IMAGES_DIR.rglob("*") if p.suffix.lower() in {".
 
 @pytest.fixture(autouse=True)
 def stand_in_surround(monkeypatch):
-    """Replace convolve_surround (#47) with a box blur and record how it is called."""
+    """Replace convolve_surround with a box blur and record how it is called."""
     calls = []
 
     def box_blur(channel, c):
@@ -147,7 +148,9 @@ def test_msr_rejects_empty_scales():
 
 
 @pytest.mark.parametrize("path", IMAGE_PATHS, ids=lambda p: p.name)
-def test_msr_on_test_images_is_finite(path):
+def test_msr_on_test_images_is_finite(path, monkeypatch):
+    # The whole method together: undo the stand-in and use the real Gaussian surround.
+    monkeypatch.setattr(msrcr.retinex, "convolve_surround", convolve_surround)
     image = load_image(path)
     out = msr(image)
     assert out.shape == image.shape
