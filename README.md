@@ -46,7 +46,8 @@ Paper constants (Table II): N = 3, c = 15, 80, 250, w = 1/3, α = 125, β = 46, 
 │   ├── retinex.py         # SSR and MSR
 │   ├── color_restoration.py
 │   ├── pipeline.py        # gain/offset and the full MSRCR
-│   └── baselines.py       # histogram equalization, CLAHE (comparison only)
+│   ├── baselines.py       # histogram equalization, CLAHE (comparison only)
+│   └── metrics.py         # brightness, contrast, entropy, saturation (comparison)
 ├── notebooks/
 │   └── msrcr.ipynb        # the deliverable: runs top to bottom
 ├── images/                # test images (see images/README.md)

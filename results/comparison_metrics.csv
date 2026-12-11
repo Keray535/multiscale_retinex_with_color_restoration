@@ -1,0 +1,13 @@
+image,method,mean_brightness,rms_contrast,entropy,mean_saturation
+backlit_red,Original,43.9015,0.3142,5.0782,0.4699
+backlit_red,HE,135.4275,0.2578,4.7922,0.1019
+backlit_red,CLAHE,51.1334,0.2922,5.8697,0.3814
+fairy_lights,Original,31.898,0.208,5.8019,0.8045
+fairy_lights,HE,100.1313,0.317,5.5431,0.2522
+fairy_lights,CLAHE,49.5326,0.2376,6.4242,0.552
+indoor_mixed_light,Original,51.6003,0.2053,6.9483,0.4285
+indoor_mixed_light,HE,128.3596,0.2816,6.5896,0.1962
+indoor_mixed_light,CLAHE,69.6647,0.2084,7.3366,0.339
+night_street_prague,Original,44.0877,0.1368,5.7987,0.6001
+night_street_prague,HE,131.3044,0.2886,5.4836,0.2719
+night_street_prague,CLAHE,61.9289,0.1627,6.8347,0.4811
