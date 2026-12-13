@@ -16,11 +16,11 @@ taken in dim light. There is no library function for this paper, so HE and CLAHE
 
 | # | Member | GitHub | Owns |
 |---|---|---|---|
-| 1 | Kadir Eray Güven (contact) | [@Keray535](https://github.com/Keray535) | `retinex.py` (SSR, MSR), paper Fig. 2 reproduction, final notebook run |
-| 2 | Sude Yolcubal | [@yolcubalsude](https://github.com/yolcubalsude) | `surround.py` (Gaussian surround), scale experiments |
-| 3 | Bedirhan Kalkan | [@bedirhan20](https://github.com/bedirhan20) | `utils.py`, `baselines.py`, test images, HE / CLAHE comparison |
-| 4 | Bilal Kutluca | [@bilalkutluca](https://github.com/bilalkutluca) | `color_restoration.py`, paper Fig. 4 (gray-world) reproduction |
-| 5 | Selcan Ayberk Aydoğdu | [@SelcanAA](https://github.com/SelcanAA) | `pipeline.py` (gain/offset, full MSRCR), constant experiments |
+| 1 | Kadir Eray Güven (contact) | [@Keray535](https://github.com/Keray535) | `utils.py`, test images, CI workflow, paper Fig. 2 reproduction, notebook conclusions and references |
+| 2 | Sude Yolcubal | [@yolcubalsude](https://github.com/yolcubalsude) | `surround.py` (Gaussian surround), scale count, values, weights and runtime experiments |
+| 3 | Bedirhan Kalkan | [@bedirhan20](https://github.com/bedirhan20) | `retinex.py` (SSR, MSR), `baselines.py`, `metrics.py`, HE / CLAHE / MSRCR comparison |
+| 4 | Bilal Kutluca | [@bilalkutluca](https://github.com/bilalkutluca) | `color_restoration.py`, paper Fig. 4 (gray-world) reproduction, color restoration section |
+| 5 | Selcan Ayberk Aydoğdu | [@SelcanAA](https://github.com/SelcanAA) | `pipeline.py` (gain/offset, full MSRCR), color restoration and G/b experiments |
 
 The backlog is in the [Issues](../../issues) tab. Every member commits their own work from their own account.
 
